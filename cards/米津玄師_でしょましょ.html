@@ -1,0 +1,150 @@
+
+<card id="01">
+<front>
+如何「いかが」でしょ あたしのダンスダンスダンス
+ねえどうでしょ？ それなりでしょ？
+</front>
+<answer>
+How is it? My dance, dance, dance.
+Hey, how is it? It's not bad, right?
+</answer>
+<tags></tags>
+</card>
+
+<card id="02">
+<front>
+一人「ひとり」きり 見「み」よう見「み」まねで憶「おぼ」えたよ 凄「すご」いでしょ？
+</front>
+<answer>
+All by myself, I learned by watching and imitating. Pretty amazing, right?
+</answer>
+<tags></tags>
+</card>
+
+<card id="03">
+<front>
+異常「いじょう」な世界「せかい」で凡「ぼん」に生「い」きるのがとても難「むずか」しい
+</front>
+<answer>
+In an abnormal world, living ordinarily is very difficult.
+</answer>
+<tags></tags>
+</card>
+
+<card id="04">
+<front>
+令月「れいげつ」にして風「かぜ」和「やわ」らぎ まあまあ踊「おど」りましょ
+るるらったったったった
+</front>
+<answer>
+It is a fine month, and the wind is gentle; let's dance moderately.
+Lululattattattatta.
+</answer>
+<tags></tags>
+</card>
+
+<card id="05">
+<front>
+獣道「けものみち」 ボロ車「ぐるま」でゴーゴーゴー
+ねえどうしよ？ ここどこでしょ？
+</front>
+<answer>
+On an animal trail, in a beat-up car, go, go, go.
+Hey, what should I do? Where is this place?
+</answer>
+<tags></tags>
+</card>
+
+<card id="06">
+<front>
+ハンドルを手放「てばな」してもういっちょ アクセルを踏「ふ」み込「こ」もう
+</front>
+<answer>
+Let go of the steering wheel and, one more time, let's press down on the accelerator.
+</answer>
+<tags></tags>
+</card>
+
+<card id="07">
+<front>
+非常「ひじょう」にやるせないことばかりで全部「ぜんぶ」嫌「いや」になっちゃうな
+</front>
+<answer>
+There are nothing but extremely frustrating things, and I'm starting to hate everything.
+</answer>
+<tags></tags>
+</card>
+
+<card id="08">
+<front>
+今日「きょう」はいい日「ひ」だ死「し」んじゃう前「まえ」に なあなあで行「い」きましょ
+るるらったった
+</front>
+<answer>
+Today is a good day; before we die, let's just go along casually.
+Lululattatta.
+</answer>
+<tags></tags>
+</card>
+
+<card id="09">
+<front>
+異常「いじょう」な世界「せかい」で凡「ぼん」に生「い」きるのがとても難「むずか」しい
+令月「れいげつ」にして風「かぜ」和「やわ」らぎ まあまあ踊「おど」りましょ
+</front>
+<answer>
+In an abnormal world, living ordinarily is very difficult.
+It is a fine month, and the wind is gentle; let's dance moderately.
+</answer>
+<tags></tags>
+</card>
+
+<card id="10">
+<front>
+非常「ひじょう」にやるせないことばかりで全部「ぜんぶ」嫌「いや」になっちゃうな
+今日「きょう」はいい日「ひ」だ死「し」んじゃう前「まえ」に なあなあで行「い」きましょ
+るるらったったったった
+</front>
+<answer>
+There are nothing but extremely frustrating things, and I'm starting to hate everything.
+Today is a good day; before we die, let's just go along casually.
+Lululattattatta.
+</answer>
+<tags></tags>
+</card>
+
+
+
+<script>
+document.querySelectorAll("front, answer").forEach(element => {
+
+    function convertFurigana(node) {
+
+        if (node.nodeType === Node.TEXT_NODE) {
+
+            const text = node.textContent;
+
+            const converted = text.replace(
+                /([一-龯々〆ヵヶ]+)「([^」]+)」/g,
+                '<ruby>$1<rt>$2</rt></ruby>'
+            );
+
+            if (converted !== text) {
+                const span = document.createElement("span");
+                span.innerHTML = converted;
+                node.replaceWith(...span.childNodes);
+            }
+
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+
+            Array.from(node.childNodes).forEach(convertFurigana);
+
+        }
+    }
+
+    convertFurigana(element);
+
+});
+</script>
+
+<link rel="stylesheet" href="styling_preview.css">

@@ -1,0 +1,282 @@
+
+/* =========================================
+   1. PERSONALIZZAZIONE
+   Sincronizzata con Anki
+   ========================================= */
+
+:root {
+
+    /* COLORI */
+    --background: #101923;
+    --card-background: #1C2934;
+    --text: #E5EDF2;
+    --furigana: #72C6C1;
+    --metadata: #8299A8;
+    --separator: #344A55;
+    --accent: #4F9E9A;
+
+    /* FONT */
+    --font-family: "Noto Sans JP", sans-serif;
+    --front-size: 23px;
+    --answer-size: 20px;
+    --furigana-size: 18px;
+    --metadata-size: 13px;
+
+    /* SPAZIATURA */
+    --paragraph-spacing: 5px;
+    --line-height: 1.5;
+
+    /* PANNELLO */
+    --panel-padding: 25px;
+    --panel-radius: 18px;
+
+    /* SEPARATORE */
+    --separator-spacing: 18px;
+    --separator-height: 2px;
+}
+
+/* =========================================
+   2. STRUTTURA GENERALE
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--front-size);
+    line-height: var(--line-height);
+
+    color: var(--text);
+    background: var(--background);
+
+    text-align: center;
+    margin: 0;
+    padding: 6px 15px;
+}
+
+/* =========================================
+   3. PANNELLO PRINCIPALE
+   ========================================= */
+
+card {
+    display: block;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: 30px auto;
+    padding: var(--panel-padding);
+
+    background: var(--card-background);
+    color: var(--text);
+
+    border-radius: var(--panel-radius);
+
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   4. ID DELLA CARTA
+   ========================================= */
+
+card::before {
+    content: attr(id);
+
+    display: block;
+
+    color: var(--metadata);
+    font-size: 12px;
+
+    text-align: right;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   5. FRONTE
+   ========================================= */
+
+front {
+    display: block;
+
+    color: var(--text);
+    font-size: var(--front-size);
+
+    text-align: center;
+    line-height: var(--line-height);
+
+    padding: 0;
+}
+
+/* =========================================
+   6. RISPOSTA
+   ========================================= */
+
+answer {
+    display: block;
+
+    color: var(--text);
+    font-size: var(--answer-size);
+
+    text-align: center;
+    line-height: var(--line-height);
+
+    border-top: var(--separator-height) solid var(--accent);
+
+    margin-top: var(--separator-spacing);
+    padding-top: var(--separator-spacing);
+}
+
+/* Paragrafi */
+
+front p,
+answer p {
+    margin-top: 0;
+    margin-bottom: var(--paragraph-spacing);
+}
+
+front p:last-child,
+answer p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   7. FURIGANA
+   ========================================= */
+
+ruby rt {
+    color: var(--furigana);
+    font-size: var(--furigana-size);
+    font-weight: normal;
+
+    visibility: visible;
+    user-select: none;
+}
+
+
+/* =========================================
+   8. METADATI
+   ========================================= */
+
+tags {
+    display: block;
+
+    color: var(--metadata);
+    font-size: var(--metadata-size);
+
+    text-align: center;
+    line-height: 1.6;
+
+    margin-top: 18px;
+}
+
+/* =========================================
+   9. FORMATTAZIONE RISPOSTE
+   ========================================= */
+
+answer ul {
+    padding-left: 20px;
+}
+
+answer li {
+    margin-bottom: 5px;
+}
+
+answer b,
+answer strong {
+    color: var(--furigana);
+}
+
+/* =========================================
+   10. EQUAZIONI
+   ========================================= */
+
+mjx-container[display="true"] {
+    margin: 18px 0 !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+mjx-container {
+    color: var(--text) !important;
+}
+
+/* =========================================
+   11. TABELLE
+   ========================================= */
+
+answer table {
+    margin: 20px auto;
+    border-collapse: collapse;
+
+    width: auto;
+    min-width: 60%;
+
+    text-align: center;
+}
+
+answer th,
+answer td {
+    padding: 10px 15px;
+    text-align: center;
+
+    color: var(--text);
+    border: 1px solid var(--separator);
+}
+
+answer th {
+    background-color: #163A56;
+}
+
+/* =========================================
+   12. IMMAGINI
+   ========================================= */
+
+figure {
+    display: block;
+
+    text-align: center;
+
+    margin: 10px 0;
+    padding-top: 18px;
+}
+
+figure:empty {
+    display: none;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* =========================================
+   13. RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 6px 10px;
+    }
+
+    card {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    front {
+        font-size: 21px;
+    }
+
+    answer {
+        font-size: 18px;
+    }
+
+    ruby rt {
+        font-size: 15px;
+    }
+}
